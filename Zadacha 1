@@ -1,0 +1,53 @@
+using System;
+
+namespace OOP_Zadachi_na_Berk
+{
+    class Robot
+    {
+        public string Name { get; set; }    
+
+        public Robot(string name)
+        {
+            Name = name;
+        }
+
+        public void Introduce()
+        {
+            Console.WriteLine($"I am Robot {Name}.");
+        }
+    }
+    class LiberianRobot : Robot 
+    {
+    public LiberianRobot(string 
+        name) : base (name) { }
+
+        public void FindBook(string title)
+        {
+            Console.WriteLine($"I found the book {title}");
+        }
+    }
+    class DeliveryRobot : Robot
+    {
+        public DeliveryRobot(string 
+            name) : base(name) { }
+
+        public void DeliverTo(int room)
+        {
+            Console.WriteLine($"I delivered the book to {room}.");
+        }
+    }
+    class Program 
+    {
+    static void Main()
+        {
+            LiberianRobot liberian = new LiberianRobot("Letters");
+            DeliveryRobot delivery = new DeliveryRobot("Roles");
+
+            liberian.Introduce();
+            liberian.FindBook("The small prince");
+
+            delivery.Introduce();
+            delivery.DeliverTo(204);
+        }
+    }
+}
