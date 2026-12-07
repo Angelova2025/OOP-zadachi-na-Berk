@@ -1,0 +1,52 @@
+using OOP_Zadachi_na_Berk;
+using System;
+
+namespace OOP_Zadachi_na_Berk
+{
+    class Character
+    {
+        public string Name { get; set; }
+
+        public Character(string name)
+        {
+            Name = name;
+        }
+
+        public virtual void Speak()
+        {
+            Console.WriteLine($"{Name}: I am ready to finish!");
+        }
+    }
+    class Dragon : Character
+    {
+        public Dragon(string name) : base(name) { }
+
+        public override void Speak()
+        {
+            Console.WriteLine($"{Name} Careful ill blow your hat off!");
+        }
+    }
+    class Wizard : Character
+    {
+        public Wizard(string name) : base(name) { }
+
+        public override void Speak()
+        {
+            Console.WriteLine($"Staff light up the way!");
+        }
+    }
+    class Program
+    {
+        static void Main()
+        {
+            Character hero = new Character("Leo");
+            Dragon dragon = new Dragon("Iskro");
+            Wizard wizard = new Wizard("Mira");
+
+
+            hero.Speak();
+            dragon.Speak();
+            wizard.Speak();
+        }
+    }
+}
