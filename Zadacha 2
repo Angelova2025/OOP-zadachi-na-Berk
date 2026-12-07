@@ -1,0 +1,49 @@
+using System;
+
+namespace OOP_Zadachi_na_Berk
+{
+    class Ticket 
+    {
+    public string ShowName {  get; set; }
+    public decimal Price { get; set; }
+
+    public Ticket(string showName, decimal price)
+        {
+            ShowName = showName;
+            Price = price;
+        }
+        public void PrintTicket()
+        {
+            Console.WriteLine($"Projection: {ShowName}");
+            Console.WriteLine($"Price: {Price : F2} euro");
+        }
+    }
+    class StudentTicket : Ticket 
+    {
+    public string SchoolName {  get; set; }
+
+    public StudentTicket(string showName, decimal price, string schoolName)
+            : base(showName, price)
+        {
+            SchoolName = schoolName;
+        }
+
+        public void PrintStudentTicket()
+        {
+            PrintTicket();
+
+            Console.WriteLine($"School: {SchoolName}");
+        }
+    }
+    class Program
+    {
+     static void Main()
+        {
+            StudentTicket ticket = new StudentTicket("Walk through the stars",
+                6.00m,
+                "СУ ЙОРДАН ЙОВКОВ");
+
+            ticket.PrintStudentTicket();
+        }
+    }
+}
