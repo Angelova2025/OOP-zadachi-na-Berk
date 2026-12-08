@@ -1,0 +1,81 @@
+using System;
+using System.Collections.Generic;
+
+
+namespace ConsoleApp7
+{
+    abstract class Rover
+    {
+        public string Name { get; set; }
+        public int Energy { get; set; }
+
+        public Rover(string name, int energy)
+        {
+            Name = name;
+            Energy = energy;
+        }
+       public abstract int GetEnergyCost(int distance);
+
+        public void Travel(int distance)
+        {
+            int cost = GetEnergyCost(distance);
+
+            if (Energy >= cost)
+            {
+                Energy -= cost;
+                Console.WriteLine(Name + "The model delivers. The rest of the energy: . " + Energy + ".");
+            }
+            else
+            {
+                Console.WriteLine(Name + "Stays in place. Doesn't deliver " + (cost - Energy) + " of the individual energy.");
+            }
+        }
+    }
+    class CargoRover : Rover
+    {
+        public int CargoKG {  get; set; }
+
+        public CargoRover(string name, int energy, int cargoKG)
+            : base(name, energy)
+        {
+            CargoKG = cargoKG;
+        }
+        public override int
+            GetEnergyCost(int distance)
+        {
+            return distance * 2 + CargoKG;
+        }
+    }
+    class ScoutRover : Rover 
+    {
+    public bool Cameraon {  get; set; }
+
+        public ScoutRover(string name, int energy, bool cameraOn)
+            : base(name, energy)
+        {
+            Cameraon = cameraOn;
+        }
+        public override int GetEnergyCost(int distance)
+        {
+            return distance + (Cameraon ? 5 : 0);
+        }
+    }
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            List<Rover> rovers = new List<Rover>()
+
+            {
+                new CargoRover("Atlas ", 40, 12),
+                new ScoutRover("Iskra ", 15, true),
+                new CargoRover("Bolt ", 18, 3),
+            }
+            ;
+            foreach (Rover rover in rovers)
+            {
+                rover.Travel(10);
+            }
+        }
+    }
+    }
