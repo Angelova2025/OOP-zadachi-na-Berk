@@ -1,0 +1,54 @@
+using System;
+using System.Runtime.CompilerServices;
+
+namespace Interface
+{
+    interface IRobot
+    {
+        void Work();
+    }
+
+class CleaningRobot : IRobot
+{
+        private string name;
+
+        public CleaningRobot(string name)
+        {
+            this.name = name;
+        }
+        public void Work()
+        {
+            Console.WriteLine($"{name} cleans the floor.");
+        }
+}
+    class LibaryRobot : IRobot
+    {
+        private string name;
+
+
+        public LibaryRobot(string name)
+        {
+            this.name = name;
+        }
+
+        public void Work()
+        {
+            Console.WriteLine($"{name} organises books.");
+        }
+    
+    static void Main(string[] args)
+        {
+            IRobot[] robots =
+            {
+                new CleaningRobot("Ruby"),
+                new LibaryRobot("Buk"),
+                new CleaningRobot("Iskra")
+            };
+            foreach(IRobot robot in robots)
+            {
+                robot.Work();
+            }
+        }
+
+    }
+}
