@@ -1,0 +1,32 @@
+using System;
+
+namespace Interface
+{
+    interface IAnimal
+    {
+        void MakeSound();
+    }
+    class Dog : IAnimal
+    {
+        public void MakeSound()
+        {
+            Console.WriteLine("Bau!");
+        }
+    }
+    class Cat : IAnimal
+    {
+        public void MakeSound()
+        {
+            Console.WriteLine("Meow!");
+        }
+    
+static void Main(string[] args)
+        {
+            IAnimal animal = new Dog();
+            animal.MakeSound();
+
+            animal = new Cat();
+            animal.MakeSound();
+        }
+    }
+}
