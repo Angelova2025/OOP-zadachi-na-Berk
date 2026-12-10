@@ -1,0 +1,32 @@
+
+namespace Interface
+{
+    interface IDelivery
+    {
+        void Delivery(string address);
+    }
+    class BicycleDelivery : IDelivery
+    {
+        public void Delivery(string address)
+        {
+            Console.WriteLine($"Delivery by bicycle to {address}");
+        }
+    }
+
+    class CarDelivery : IDelivery
+    {
+        public void Delivery(string address)
+        {
+            Console.WriteLine($"Delivery by car to {address}");
+        }
+     
+    static void Main(string[] args)
+        {
+            IDelivery bicycle = new BicycleDelivery();
+            IDelivery car = new CarDelivery();
+
+            bicycle.Delivery("street Rose 5");
+            car.Delivery("street Lily 12");
+        }
+    }
+}
