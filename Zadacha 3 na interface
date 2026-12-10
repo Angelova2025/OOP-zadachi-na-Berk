@@ -1,0 +1,32 @@
+using System;
+
+namespace Interface
+{
+    interface IReward
+    {
+        int GetPoints();
+    }
+    class Coin : IReward
+    {
+        public int GetPoints()
+        {
+            return 5;
+        }
+    }
+    class Crystal : IReward
+    {
+        public int GetPoints()
+        {
+            return 20;
+        }
+
+        static void Main(string[] args)
+        {
+            IReward coin = new Coin();
+            IReward crystal = new Crystal();
+
+            int total = 2 * coin.GetPoints() + crystal.GetPoints();
+            Console.WriteLine($"Total points: {total}");
+        }
+    }
+}
